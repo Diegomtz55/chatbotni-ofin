@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Meta description and keywords for SEO -->
+    <meta name="description" content="Chat bot progresivo sobre psicología, filosofía y literatura. Incluye chat con definiciones, funcionalidades de perfil y uso de APIs del dispositivo." />
+    <meta name="keywords" content="chatbot, PWA, psicología, filosofía, literatura, progresiva, aplicación web" />
+    <meta name="theme-color" content="#f9f9f9" />
+    <!-- Enable Apple web‑app mode on iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ChatBot" />
+    <link rel="apple-touch-icon" href="icon-192x192.png" />
+    <link rel="manifest" href="manifest.json" />
+    <title>Chat Bot PWA</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar for chat history -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>Chats</h2>
+          <button type="button" id="new-chat-btn" class="new-chat-btn" aria-label="Crear nuevo chat">+</button>
+        </div>
+        <div class="search-wrapper">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar chats..."
+          />
+        </div>
+        <ul id="chat-list" class="chat-list" aria-label="Lista de chats"></ul>
+      </aside>
+      <!-- Chat panel -->
+      <div class="chat-panel">
+        <!-- Header resembling an iOS navigation bar -->
+        <header class="app-header">
+          <h1 id="chat-title">Psico·Filo·Lit Chat</h1>
+          <div id="user-profile" class="user-profile" hidden>
+            <!-- Filled by script with user avatar and name -->
+          </div>
+          <!-- Install button to allow the user to add the PWA to their device.  It
+               is hidden by default and becomes visible when the
+               beforeinstallprompt event fires. -->
+          <button type="button" id="install-btn" class="install-btn" aria-label="Instalar la aplicación" hidden>
+            Instalar
+          </button>
+        </header>
+        <!-- Chat messages container -->
+        <main id="chat-container" class="chat-container" aria-live="polite"></main>
+        <!-- Input area -->
+        <form id="chat-form" class="chat-input-area" autocomplete="off">
+          <input
+            type="text"
+            id="user-input"
+            class="chat-input"
+            placeholder="Escribe tu mensaje..."
+            required
+          />
+          <!-- Button to share current location using Geolocation API -->
+          <button type="button" id="geo-btn" class="geo-btn" aria-label="Compartir ubicación">📍</button>
+          <button type="submit" id="send-btn" class="send-btn">Enviar</button>
+        </form>
+      </div>
+    </div>
+    <!-- Authentication overlay for login/registration -->
+    <div id="auth-modal" class="auth-modal" hidden>
+      <div class="auth-content">
+        <button type="button" id="auth-close" class="auth-close" aria-label="Cerrar">✕</button>
+        <div class="auth-tabs">
+          <button type="button" id="login-tab" class="auth-tab active">Iniciar sesión</button>
+          <button type="button" id="register-tab" class="auth-tab">Registrarse</button>
+        </div>
+        <!-- Login form -->
+        <form id="login-form" class="auth-form" autocomplete="off">
+          <input type="text" id="login-identifier" class="auth-input" placeholder="Correo o usuario" required />
+          <input type="password" id="login-password" class="auth-input" placeholder="Contraseña" required />
+          <button type="submit" class="auth-submit">Entrar</button>
+          <p id="login-error" class="auth-error"></p>
+          <!-- Success message for login -->
+          <p id="login-success" class="auth-success"></p>
+        </form>
+        <!-- Register form -->
+        <form id="register-form" class="auth-form hidden" autocomplete="off">
+          <input type="email" id="reg-email" class="auth-input" placeholder="Correo electrónico" required />
+          <input type="text" id="reg-username" class="auth-input" placeholder="Nombre de usuario" required />
+          <input type="password" id="reg-password" class="auth-input" placeholder="Contraseña" required />
+          <input type="password" id="reg-confirm" class="auth-input" placeholder="Confirmar contraseña" required />
+          <button type="submit" class="auth-submit">Registrarse</button>
+          <p id="register-error" class="auth-error"></p>
+          <!-- Success message for registration -->
+          <p id="register-success" class="auth-success"></p>
+        </form>
+      </div>
+    </div>
+    <!-- Profile modal for editing user info and photo -->
+    <div id="profile-modal" class="auth-modal" hidden>
+      <div class="profile-content">
+        <button type="button" id="profile-close" class="auth-close" aria-label="Cerrar" onclick="hideProfileModal()">✕</button>
+        <h2>Perfil</h2>
+        <form id="profile-form" class="auth-form" autocomplete="off">
+          <!-- Avatar preview -->
+          <div id="profile-avatar-preview" class="profile-avatar-preview"></div>
+          <!-- Upload photo. capture attribute allows using the camera on supported devices -->
+          <input type="file" id="profile-photo" accept="image/*" capture="user" class="auth-input" />
+          <input type="text" id="profile-username" class="auth-input" placeholder="Nombre de usuario" required />
+          <input type="email" id="profile-email" class="auth-input" placeholder="Correo electrónico" required />
+          <!-- Password change is optional -->
+          <input type="password" id="profile-password" class="auth-input" placeholder="Nueva contraseña" />
+          <input type="password" id="profile-confirm" class="auth-input" placeholder="Confirmar contraseña" />
+          <button type="submit" class="auth-submit">Guardar cambios</button>
+          <p id="profile-error" class="auth-error"></p>
+          <p id="profile-success" class="auth-success"></p>
+        </form>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

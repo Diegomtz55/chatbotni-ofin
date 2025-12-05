@@ -1,0 +1,495 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f2f2f7;
+  color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Container now holds a sidebar and a chat panel */
+.app-container {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 900px;
+  height: 90vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Sidebar for chat history */
+.sidebar {
+  width: 32%;
+  min-width: 200px;
+  background-color: #f8f8f8;
+  border-right: 1px solid #e2e2e2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Header within sidebar */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.sidebar-header h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.new-chat-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #007aff;
+  color: #fff;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.new-chat-btn:hover {
+  background-color: #005ecb;
+}
+
+/* Search bar */
+.search-wrapper {
+  padding: 8px 12px;
+}
+.search-input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  background-color: #fff;
+  outline: none;
+}
+.search-input:focus {
+  border-color: #007aff;
+}
+
+/* Chat list */
+.chat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #e2e2e2;
+  transition: background-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-item:hover {
+  background-color: #f0f0f5;
+}
+
+.chat-item.active {
+  background-color: #e5e5ea;
+}
+
+.chat-item-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+  font-size: 0.95rem;
+  color: #000;
+}
+
+.chat-item-snippet {
+  font-size: 0.8rem;
+  color: #666;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Chat panel (right side) */
+.chat-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Header similar to an iOS navigation bar */
+/* Header with space for title and user profile */
+.app-header {
+  background-color: #f8f8f8;
+  padding: 12px;
+  border-bottom: 1px solid #e2e2e2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.app-header h1 {
+  flex: 1;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+}
+
+/* User profile area */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #333;
+}
+.user-avatar {
+  background-color: #007aff;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.user-name {
+  margin-right: 4px;
+}
+
+/* Dropdown menu for profile (optional) */
+.user-menu {
+  position: absolute;
+  right: 12px;
+  top: 50px;
+  background-color: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 8px;
+  min-width: 120px;
+  z-index: 1000;
+}
+.user-menu button {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.user-menu button:hover {
+  background-color: #f5f5f5;
+}
+
+/* Auth modal overlay */
+.auth-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+.auth-content {
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 360px;
+  padding: 24px;
+}
+.auth-tabs {
+  display: flex;
+  margin-bottom: 16px;
+}
+.auth-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  padding: 8px 0;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  color: #666;
+}
+.auth-tab.active {
+  border-bottom: 2px solid #007aff;
+  color: #007aff;
+  font-weight: 600;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.auth-input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  outline: none;
+  background-color: #f9f9f9;
+}
+.auth-input:focus {
+  border-color: #007aff;
+}
+.auth-submit {
+  padding: 10px;
+  background-color: #007aff;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.auth-submit:hover {
+  background-color: #005ecb;
+}
+.auth-error {
+  color: #d93025;
+  font-size: 0.8rem;
+  min-height: 1.2em;
+}
+
+/* Success message styling for authentication */
+.auth-success {
+  color: #188038;
+  font-size: 0.8rem;
+  min-height: 1.2em;
+}
+
+/* Hide elements with the hidden attribute */
+[hidden] {
+  display: none !important;
+}
+
+/* Profile modal styling (reuses auth modal overlay) */
+/* The overlay uses .auth-modal rules, only the inner content differs */
+.profile-content {
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 400px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative; /* allow absolute positioning of close button */
+}
+/* Avatar preview for profile */
+.profile-avatar-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #e5e5ea;
+  background-size: cover;
+  background-position: center;
+  margin: 0 auto 12px;
+}
+/* Utility class for hiding elements */
+.hidden {
+  display: none !important;
+}
+
+/* Add separation lines between messages */
+.message:not(:last-child) {
+  border-bottom: 1px solid #e2e2e2;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+/* Chat container */
+.chat-container {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  background-color: #f2f2f7;
+  /* Provide subtle gradient reminiscent of iOS chat background */
+  background-image: linear-gradient(to bottom, #f2f2f7 0%, #e8e8ed 100%);
+}
+
+/* Message bubbles */
+.message {
+  max-width: 80%;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  line-height: 1.4;
+  position: relative;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.message.user {
+  align-self: flex-end;
+  background-color: #007aff; /* Apple blue */
+  color: #fff;
+}
+
+.message.bot {
+  align-self: flex-start;
+  background-color: #e5e5ea;
+  color: #000;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Input area */
+.chat-input-area {
+  display: flex;
+  border-top: 1px solid #e2e2e2;
+  padding: 8px;
+  background-color: #f8f8f8;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 1rem;
+  outline: none;
+  margin-right: 8px;
+  background-color: #fff;
+}
+
+.chat-input:focus {
+  border-color: #007aff;
+}
+
+.send-btn {
+  padding: 8px 16px;
+  background-color: #007aff;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.send-btn:hover {
+  background-color: #005ecb;
+}
+
+/* Geolocation button next to the chat input */
+.geo-btn {
+  padding: 8px;
+  background-color: #007aff;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.geo-btn:hover {
+  background-color: #005ecb;
+}
+
+/* Install button visible when the browser fires the beforeinstallprompt event */
+.install-btn {
+  padding: 6px 12px;
+  background-color: #007aff;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: background-color 0.2s ease;
+}
+.install-btn:hover {
+  background-color: #005ecb;
+}
+
+/* Scrollbar styling for modern browsers */
+.chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.chat-container::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+/* Fuerza que el modal no se vea cuando tenga el atributo hidden */
+#auth-modal[hidden] { 
+  display: none !important;
+}
+
+/* Si el body tiene sesión iniciada, asegúrate de que el modal no se muestre */
+body.logged-in #auth-modal {
+  display: none !important;
+}
+
+/* Opcional: desactivar scroll del body si el modal está visible */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Close button for auth modal */
+.auth-content { position: relative; }
+.auth-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+.auth-close:hover { opacity: 0.7; }
+
+
